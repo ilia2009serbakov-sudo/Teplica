@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta name="description" content="Студия «Теплица» в Сочи — обучение, творчество и психологическая поддержка детей и взрослых.">
+  <title>Теплица — пространство для роста | Сочи</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #F5F1E8;
+      --forest: #29483B;
+      --terracotta: #C8795B;
+      --sage: #D8DDC9;
+      --sand: #E8DFC9;
+      --ink: #393B34;
+      --muted: #77786E;
+      --line: rgba(41, 72, 59, .18);
+      --container: 1220px;
+      --serif: "Lora", Georgia, serif;
+      --sans: "Manrope", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--terracotta);
+      outline-offset: 4px;
+    }
+    .container {
+      width: min(var(--container), calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      min-height: 98px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(41,72,59,.42);
+      border-radius: 50%;
+      color: var(--forest);
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-name {
+      display: block;
+      color: var(--forest);
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: .015em;
+      line-height: 1;
+    }
+    .brand-caption {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 31px;
+    }
+    .social-link {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .social-link:hover { color: var(--terracotta); }
+    .header-phone {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--forest);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-phone span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: min(760px, calc(100svh - 99px));
+      display: grid;
+      grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      align-items: center;
+      gap: clamp(46px, 7vw, 100px);
+      padding-block: 62px 74px;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      padding-block: 12px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 27px;
+      color: var(--forest);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 31px;
+      height: 1px;
+      background: var(--terracotta);
+    }
+    h1 {
+      max-width: 590px;
+      margin: 0;
+      color: var(--forest);
+      font-family: var(--serif);
+      font-size: clamp(52px, 5.4vw, 76px);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.11;
+    }
+    h1 em {
+      color: var(--terracotta);
+      font-weight: 400;
+    }
+    .hero-description {
+      max-width: 465px;
+      margin: 28px 0 0;
+      color: #55584F;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.85;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 34px;
+    }
+    .primary-cta {
+      min-height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 19px;
+      padding: 0 23px;
+      border: 1px solid var(--forest);
+      border-radius: 9px;
+      background: var(--forest);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .primary-cta:hover {
+      transform: translateY(-2px);
+      border-color: #365C4B;
+      background: #365C4B;
+    }
+    .primary-cta span {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .secondary-phone {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--forest);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .secondary-phone small {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+    }
+    .hero-directions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px 11px;
+      margin: 39px 0 0;
+      padding: 17px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--forest);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .hero-directions span { white-space: nowrap; }
+    .hero-directions i {
+      width: 3px;
+      height: 3px;
+      display: inline-block;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+    .audience-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .015em;
+    }
+
+    /* Photo placeholder: intentionally not a stock image */
+    .hero-visual {
+      position: relative;
+      min-width: 0;
+      width: 100%;
+      max-width: 590px;
+      justify-self: end;
+      padding: 17px 18px 18px 0;
+    }
+    .photo-frame {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      border: 1px solid rgba(41,72,59,.22);
+      border-radius: 46% 46% 9px 9px / 35% 35% 9px 9px;
+      background:
+        linear-gradient(rgba(41,72,59,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(41,72,59,.045) 1px, transparent 1px),
+        #E8E7D9;
+      background-size: 34px 34px;
+    }
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      z-index: -1;
+      border: 1px dashed rgba(41,72,59,.23);
+      border-radius: inherit;
+    }
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      right: -116px;
+      bottom: -132px;
+      border: 1px solid rgba(41,72,59,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(41,72,59,.025), 0 0 0 44px rgba(41,72,59,.02);
+    }
+    .placeholder-content {
+      width: min(76%, 340px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: var(--forest);
+    }
+    .placeholder-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 23px;
+      border: 1px solid rgba(41,72,59,.35);
+      border-radius: 50%;
+      background: rgba(245,241,232,.55);
+    }
+    .placeholder-icon svg { width: 27px; height: 27px; }
+    .placeholder-kicker {
+      margin: 0 0 10px;
+      color: var(--terracotta);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .placeholder-title {
+      max-width: 290px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.2vw, 29px);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .placeholder-text {
+      max-width: 265px;
+      margin: 12px 0 0;
+      color: #6C7165;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+    .photo-caption {
+      position: absolute;
+      right: 0;
+      bottom: 1px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .photo-caption::before {
+      content: "";
+      width: 1px;
+      height: 31px;
+      background: var(--terracotta);
+    }
+    .growth-line {
+      position: absolute;
+      z-index: 2;
+      left: -45px;
+      bottom: 57px;
+      width: 120px;
+      height: 175px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .growth-stamp {
+      position: absolute;
+      top: 42px;
+      right: -23px;
+      z-index: 3;
+      width: 94px;
+      height: 94px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sand);
+      color: var(--forest);
+      text-align: center;
+      transform: rotate(9deg);
+    }
+    .growth-stamp span {
+      max-width: 66px;
+      font-family: var(--serif);
+      font-size: 12px;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .bottom-note {
+      padding: 0 0 26px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-align: center;
+    }
+    .bottom-note span { color: var(--terracotta); }
+
+    @media (min-width: 1500px) {
+      .hero { min-height: 760px; }
+    }
+    @media (max-width: 1050px) {
+      .container { width: min(var(--container), calc(100% - 48px)); }
+      .hero { gap: 42px; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+      h1 { font-size: clamp(48px, 6vw, 65px); }
+      .photo-frame { min-height: 470px; }
+      .header-right { gap: 18px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: calc(100% - 40px); }
+      .site-header { min-height: 78px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .brand-name { font-size: 22px; }
+      .brand-caption { font-size: 8px; }
+      .header-right { gap: 0; }
+      .social-link { display: none; }
+      .header-phone { font-size: 12px; }
+      .header-phone span { font-size: 9px; }
+      .hero {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 37px;
+        padding-block: 48px 39px;
+      }
+      .hero-copy { padding: 0; }
+      .eyebrow { margin-bottom: 20px; font-size: 9px; }
+      h1 {
+        max-width: 520px;
+        font-size: clamp(43px, 10.2vw, 62px);
+        line-height: 1.1;
+      }
+      .hero-description {
+        max-width: 510px;
+        margin-top: 19px;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .hero-actions { gap: 19px; margin-top: 25px; }
+      .primary-cta { min-height: 54px; padding-inline: 19px; }
+      .hero-directions { margin-top: 28px; padding-top: 14px; }
+      .audience-note { margin-top: 12px; }
+      .hero-visual {
+        width: calc(100% - 9px);
+        max-width: none;
+        align-self: flex-end;
+        padding: 0 9px 0 0;
+      }
+      .photo-frame {
+        min-height: 0;
+        aspect-ratio: 1 / 1.04;
+        border-radius: 46% 46% 8px 8px / 34% 34% 8px 8px;
+      }
+      .placeholder-content { width: 78%; }
+      .placeholder-icon { width: 50px; height: 50px; margin-bottom: 17px; }
+      .placeholder-title { font-size: clamp(22px, 6vw, 28px); }
+      .placeholder-text { font-size: 10px; }
+      .growth-line { left: -18px; bottom: 34px; width: 86px; height: 128px; }
+      .growth-stamp { top: 24px; right: -12px; width: 76px; height: 76px; }
+      .growth-stamp span { font-size: 10px; }
+      .photo-caption { right: -1px; font-size: 8px; }
+      .bottom-note { padding-bottom: 20px; font-size: 9px; }
+    }
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 36px); }
+      .header-phone { font-size: 11px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-name { font-size: 20px; }
+      h1 { font-size: 43px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
+      .primary-cta { width: 100%; }
+      .photo-frame { aspect-ratio: 1 / 1.08; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Студия Теплица — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 26V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 18C7 18 5 12 6 6c7 0 12 3 10 12Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M16 15C16 7 21 4 27 4c1 7-3 12-11 13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M10 26h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Теплица</span>
+          <span class="brand-caption">Студия развития</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <a class="social-link" href="https://vk.ru/deti_zemli_sochi" target="_blank" rel="noopener noreferrer">ВКонтакте ↗</a>
+        <a class="social-link" href="https://max.ru/channel_deti_zemli_teplitsa" target="_blank" rel="noopener noreferrer">MAX ↗</a>
+        <a class="header-phone" href="tel:+79937654717">
+          +7 (993) 765-47-17
+          <span>Связаться со студией</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Студия «Теплица» · Сочи</p>
+
+        <h1 id="hero-title">
+          Расти в своём<br>
+          темпе. <em>Открывать</em><br>
+          своё.
+        </h1>
+
+        <p class="hero-description">
+          Пространство для обучения, творчества и психологической поддержки детей и взрослых.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-cta" href="tel:+79937654717">
+            Обсудить занятия <span aria-hidden="true">↗</span>
+          </a>
+          <a class="secondary-phone" href="tel:+79937654717">
+            +7 (993) 765-47-17
+            <small>Позвонить в студию</small>
+          </a>
+        </div>
+
+        <div class="hero-directions" aria-label="Направления студии">
+          <span>Репетитор</span><i aria-hidden="true"></i>
+          <span>Логопед</span><i aria-hidden="true"></i>
+          <span>Психолог</span><i aria-hidden="true"></i>
+          <span>Творчество</span>
+        </div>
+        <p class="audience-note">Для детей и взрослых · Очно и онлайн</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-frame" role="img" aria-label="Временная область для реальной фотографии занятия в студии «Теплица»">
+          <div class="placeholder-content">
+            <span class="placeholder-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="4.5" y="6.5" width="23" height="19" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="12" cy="13" r="2.4" stroke="currentColor" stroke-width="1.3"/>
+                <path d="m6 23 7-6 4.5 4 3.5-3 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <p class="placeholder-kicker">Фотография студии</p>
+            <h2 class="placeholder-title">Здесь будет настоящее занятие</h2>
+            <p class="placeholder-text">Реальный кадр специалиста и ребёнка — для передачи атмосферы и живого контакта.</p>
+          </div>
+        </div>
+
+        <svg class="growth-line" viewBox="0 0 120 175" fill="none" aria-hidden="true">
+          <path d="M57 170C53 140 70 123 61 96C55 77 37 63 42 39C45 23 58 13 70 5" stroke="#29483B" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M59 113C38 113 24 99 23 81C42 78 57 88 59 113Z" fill="#D8DDC9" stroke="#29483B" stroke-width="1.15"/>
+          <path d="M62 78C61 57 74 43 94 41C98 61 83 77 62 78Z" fill="#E8DFC9" stroke="#29483B" stroke-width="1.15"/>
+          <path d="M57 143C42 132 26 134 14 146C26 161 44 160 57 143Z" fill="#D8DDC9" stroke="#29483B" stroke-width="1.15"/>
+          <path d="M41 83 56 106M80 53 63 72M25 146 52 144" stroke="#29483B" stroke-width=".8" opacity=".65"/>
+        </svg>
+
+        <div class="growth-stamp" aria-hidden="true"><span>В своём<br>ритме</span></div>
+        <div class="photo-caption">Живое пространство · настоящие люди</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container bottom-note">
+    Проект центра позитивного развития для детей и взрослых <span>«Дети Земли»</span>
+  </div>
+</body>
+</html>
